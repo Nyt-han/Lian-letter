@@ -1,0 +1,6 @@
+{
+  "name": "Dearly — Private Letter Studio",
+  "description": "A serene personal writing desk and dashboard to compose, seal, and keep heartfelt letters for someone special.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

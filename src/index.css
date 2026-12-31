@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #111827;
+  --color-ink-muted: #4b5563;
+  --color-canvas: #0f1626;
+  --color-surface: #ffffff;
+  --color-rule: #24304a;
+  --color-wax: #b88c3a;
+  --color-wax-hover: #a07628;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #0e1526;
+    text-rendering: optimizeLegibility;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-roman {
+  font-family: "Times New Roman", Times, Georgia, serif;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* New Year Eve midnight sky with soft champagne-gold horizon glow */
+.ny-backdrop {
+  background-color: #0e1526;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 15% 10%, rgba(212, 175, 95, 0.14), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 88% 8%, rgba(99, 132, 198, 0.18), transparent 60%),
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(184, 140, 58, 0.1), transparent 70%),
+    linear-gradient(180deg, #0b1120 0%, #111a2e 48%, #0d1424 100%);
+  background-attachment: fixed;
+}
+
+/* Subtle static starfield texture for midnight surfaces */
+.ny-stars {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 241, 200, 0.55) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 28% 72%, rgba(232, 205, 138, 0.4) 50%, transparent 100%),
+    radial-gradient(1px 1px at 44% 26%, rgba(255, 255, 255, 0.35) 50%, transparent 100%),
+    radial-gradient(1px 1px at 67% 14%, rgba(246, 224, 164, 0.5) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 81% 38%, rgba(255, 255, 255, 0.35) 50%, transparent 100%),
+    radial-gradient(1px 1px at 91% 66%, rgba(232, 205, 138, 0.45) 50%, transparent 100%),
+    radial-gradient(1px 1px at 56% 84%, rgba(255, 246, 214, 0.4) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 8% 58%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+  background-size: 460px 460px;
+}
+
+/* Delicate slow twinkle for New Year ambient motes */
+@keyframes nyTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translateY(0) scale(0.95);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-6px) scale(1.08);
+  }
+}
+
+.ny-mote {
+  animation: nyTwinkle var(--dur, 6s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Tactile fine-cotton grain for the letter writing surface */
+.paper-grain {
+  background-image: radial-gradient(rgba(22, 25, 37, 0.03) 0.5px, transparent 0.5px);
+  background-size: 14px 14px;
+}
+
+.paper-grain-dark {
+  background-image: radial-gradient(rgba(255, 244, 214, 0.05) 0.5px, transparent 0.5px);
+  background-size: 14px 14px;
+}
+
+/* Subtle lined guide option for the composer */
+.paper-ruled {
+  background-image: linear-gradient(to bottom, transparent 31px, rgba(22, 25, 37, 0.06) 32px);
+  background-size: 100% 32px;
+}
+
+.paper-ruled-dark {
+  background-image: linear-gradient(to bottom, transparent 31px, rgba(232, 205, 138, 0.1) 32px);
+  background-size: 100% 32px;
+}
+
+/* Multi-stage wax-seal break & envelope opening choreography (compositor-only) */
+.envelope-stage {
+  perspective: 1100px;
+}
+
+.envelope-card {
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease, box-shadow 500ms ease;
+}
+
+.envelope-card-exit {
+  transform: translateY(34px) scale(0.95);
+  opacity: 0;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  backface-visibility: hidden;
+  transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.envelope-flap-open {
+  transform: perspective(1000px) rotateX(176deg);
+}
+
+/* Inner peeking letter sliding upward out of the envelope */
+.envelope-peek-sheet {
+  transform: translateY(22%);
+  opacity: 0;
+  transition: transform 720ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease;
+}
+
+.envelope-peek-sheet-rise {
+  transform: translateY(-62%);
+  opacity: 1;
+}
+
+/* Tactile wax seal break: halves drift apart while fading */
+@keyframes sealPulseCrack {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  30% { transform: translate(-50%, -50%) scale(0.9); opacity: 1; }
+  55% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.16); opacity: 0; }
+}
+
+.seal-breaking {
+  animation: sealPulseCrack 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes sealHalfLeft {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0.95; }
+  100% { transform: translate(-28px, 14px) rotate(-24deg) scale(0.85); opacity: 0; }
+}
+
+@keyframes sealHalfRight {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0.95; }
+  100% { transform: translate(28px, 16px) rotate(22deg) scale(0.85); opacity: 0; }
+}
+
+.seal-shard-left {
+  clip-path: polygon(0 0, 52% 0, 44% 50%, 56% 100%, 0 100%);
+  animation: sealHalfLeft 520ms cubic-bezier(0.16, 1, 0.3, 1) 120ms forwards;
+}
+
+.seal-shard-right {
+  clip-path: polygon(52% 0, 100% 0, 100% 100%, 56% 100%, 44% 50%);
+  animation: sealHalfRight 520ms cubic-bezier(0.16, 1, 0.3, 1) 120ms forwards;
+}
+
+/* Golden shimmer ring + sparkle burst on seal break */
+@keyframes sealRingBurst {
+  0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.85; }
+  100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
+}
+
+.seal-burst-ring {
+  animation: sealRingBurst 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sealSparkFly {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(0.2); opacity: 0; }
+}
+
+.seal-spark {
+  animation: sealSparkFly 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Full letter sheet entrance animation */
+@keyframes letterUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.letter-rise {
+  animation: letterUnfold 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Gentle staggered paragraph reveal once letter unfolds */
+@keyframes letterInkFade {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter-ink {
+  opacity: 0;
+  animation: letterInkFade 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-flap,
+  .envelope-card,
+  .envelope-peek-sheet,
+  .seal-breaking,
+  .seal-shard-left,
+  .seal-shard-right,
+  .seal-burst-ring,
+  .seal-spark,
+  .letter-rise,
+  .letter-ink,
+  .ny-mote,
+  * {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .letter-ink {
+    opacity: 1;
+  }
+}
+
+/* Print-ready stationery output */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-letter-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
